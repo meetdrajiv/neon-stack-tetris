@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b16" />
+  <title>Neon Stack — Tetris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header><a class="brand" href="#" aria-label="Start a new Neon Stack game"><span>NEON</span> STACK</a><div class="header-actions"><button id="soundButton" class="icon-button" aria-label="Mute sound" title="Mute sound">♫</button><button id="pauseButton" class="button button-secondary">Pause</button><button id="restartButton" class="button">New game</button></div></header>
+    <section class="game-layout" aria-label="Tetris game">
+      <aside class="side-panel left-panel">
+        <div class="panel preview-panel"><p class="eyebrow">Hold <kbd>C</kbd></p><canvas id="holdCanvas" width="160" height="100" aria-label="Held piece"></canvas><p class="hint">One hold per turn</p></div>
+        <div class="panel help-panel"><p class="eyebrow">Keyboard</p><dl><dt>← / →</dt><dd>Move</dd><dt>↑ / Z</dt><dd>Rotate</dd><dt>↓ / Space</dt><dd>Drop</dd><dt>C / P / R</dt><dd>Hold / Pause / Restart</dd></dl></div>
+      </aside>
+      <div class="board-wrap">
+        <canvas id="board" width="300" height="600" aria-label="Tetris board" role="img"></canvas>
+        <div id="overlay" class="overlay is-hidden" aria-live="polite"><div class="overlay-card"><p id="overlayKicker" class="eyebrow">Paused</p><h1 id="overlayTitle">PAUSED</h1><p id="overlayCopy">Press P or tap resume when you're ready.</p><button id="overlayButton" class="button">Resume</button></div></div>
+      </div>
+      <aside class="side-panel right-panel">
+        <div class="stats"><div><span>Score</span><strong id="score">0</strong></div><div><span>High score</span><strong id="highScore">0</strong></div><div><span>Level</span><strong id="level">1</strong></div><div><span>Lines</span><strong id="lines">0</strong></div></div>
+        <div class="panel preview-panel"><p class="eyebrow">Next</p><canvas id="nextCanvas" width="160" height="100" aria-label="Next piece"></canvas></div>
+      </aside>
+    </section>
+    <section class="mobile-controls" aria-label="Touch controls"><div class="control-row"><button data-action="hold">Hold</button><button data-action="rotateCCW">↺</button><button data-action="rotateCW">↻</button><button data-action="pause">Ⅱ</button></div><div class="control-row"><button data-action="left">←</button><button data-action="softDrop">↓</button><button data-action="right">→</button><button class="drop" data-action="hardDrop">Drop</button></div></section>
+    <p class="footer-note">Clear lines. Build momentum. Don't let the stack reach the sky.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
