@@ -29,6 +29,11 @@
   function sound(kind){if(muted)return;try{audioCtx??=new AudioContext();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),freq={move:240,rotate:420,drop:120,clear:650,tetris:880,level:1000,gameover:90}[kind]||300;osc.frequency.value=freq;osc.type=kind==='gameover'?'sawtooth':'square';gain.gain.setValueAtTime(.035,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.12);osc.connect(gain).connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.13)}catch(_) {}}
   const actions={left:()=>move(-1),right:()=>move(1),softDrop,hardDrop,rotateCW:()=>tryRotate(1),rotateCCW:()=>tryRotate(-1),hold,pause};
   document.addEventListener('keydown',e=>{const keys={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'softDrop',ArrowUp:'rotateCW',z:'rotateCCW',Z:'rotateCCW',c:'hold',C:'hold',p:'pause',P:'pause',r:'restart',R:'restart',' ':'hardDrop'};const a=keys[e.key];if(a){e.preventDefault();a==='restart'?newGame():actions[a]()}});
+  // Board gestures provide a fast, button-free mobile control scheme.
+  let touchStart=null;
+  boardCanvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;touchStart={x:e.clientX,y:e.clientY,id:e.pointerId};boardCanvas.setPointerCapture(e.pointerId)});
+  boardCanvas.addEventListener('pointerup',e=>{if(!touchStart||e.pointerId!==touchStart.id)return;const dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y,ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<14)tryRotate(1);else if(ax>ay){const steps=Math.min(4,Math.max(1,Math.round(ax/32)));for(let i=0;i<steps;i++)move(Math.sign(dx))}else if(dy>34){if(dy>130)hardDrop();else{const steps=Math.min(6,Math.max(1,Math.round(dy/28)));for(let i=0;i<steps;i++)softDrop()}}touchStart=null});
+  boardCanvas.addEventListener('pointercancel',()=>{touchStart=null});
   document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();actions[b.dataset.action]()}));document.querySelector('#restartButton').onclick=newGame;ui.pause.onclick=pause;ui.overlayButton.onclick=()=>state==='gameover'?newGame():pause();ui.sound.onclick=()=>{muted=!muted;ui.sound.textContent=muted?'×':'♫';ui.sound.setAttribute('aria-label',muted?'Unmute sound':'Mute sound')};window.addEventListener('blur',()=>{if(state==='playing')pause()});
   newGame();requestAnimationFrame(loop);
 })();

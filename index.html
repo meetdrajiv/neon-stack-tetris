@@ -16,7 +16,7 @@
         <div class="panel help-panel"><p class="eyebrow">Keyboard</p><dl><dt>← / →</dt><dd>Move</dd><dt>↑ / Z</dt><dd>Rotate</dd><dt>↓ / Space</dt><dd>Drop</dd><dt>C / P / R</dt><dd>Hold / Pause / Restart</dd></dl></div>
       </aside>
       <div class="board-wrap">
-        <canvas id="board" width="300" height="600" aria-label="Tetris board" role="img"></canvas>
+        <canvas id="board" width="300" height="600" aria-label="Tetris board. Tap to rotate; swipe left or right to move; swipe down to drop." role="application" tabindex="0"></canvas>
         <div id="overlay" class="overlay is-hidden" aria-live="polite"><div class="overlay-card"><p id="overlayKicker" class="eyebrow">Paused</p><h1 id="overlayTitle">PAUSED</h1><p id="overlayCopy">Press P or tap resume when you're ready.</p><button id="overlayButton" class="button">Resume</button></div></div>
       </div>
       <aside class="side-panel right-panel">
@@ -24,7 +24,7 @@
         <div class="panel preview-panel"><p class="eyebrow">Next</p><canvas id="nextCanvas" width="160" height="100" aria-label="Next piece"></canvas></div>
       </aside>
     </section>
-    <section class="mobile-controls" aria-label="Touch controls"><div class="control-row"><button data-action="hold">Hold</button><button data-action="rotateCCW">↺</button><button data-action="rotateCW">↻</button><button data-action="pause">Ⅱ</button></div><div class="control-row"><button data-action="left">←</button><button data-action="softDrop">↓</button><button data-action="right">→</button><button class="drop" data-action="hardDrop">Drop</button></div></section>
+    <section class="mobile-controls" aria-label="Touch controls"><p class="touch-tip">Tap the board to rotate · swipe to move or drop</p><div class="control-row"><button data-action="hold" aria-label="Hold piece">Hold</button><button data-action="rotateCCW" aria-label="Rotate counter-clockwise">↺</button><button data-action="rotateCW" aria-label="Rotate clockwise">↻</button><button data-action="pause" aria-label="Pause game">Ⅱ</button></div><div class="control-row"><button data-action="left" aria-label="Move left">←</button><button data-action="softDrop" aria-label="Soft drop">↓</button><button data-action="right" aria-label="Move right">→</button><button class="drop" data-action="hardDrop">Drop</button></div></section>
     <p class="footer-note">Clear lines. Build momentum. Don't let the stack reach the sky.</p>
   </main>
   <script src="script.js"></script>
