@@ -11,10 +11,6 @@
   <main class="game-shell">
     <header><a class="brand" href="#" aria-label="Start a new Neon Stack game"><span>NEON</span> STACK</a><div class="header-actions"><button id="soundButton" class="icon-button" aria-label="Mute sound" title="Mute sound">♫</button><button id="pauseButton" class="button button-secondary">Pause</button><button id="restartButton" class="button">New game</button></div></header>
     <section class="game-layout" aria-label="Tetris game">
-      <aside class="side-panel left-panel">
-        <div class="panel preview-panel hold-panel is-empty"><p class="eyebrow">Hold <kbd>C</kbd></p><canvas id="holdCanvas" width="160" height="100" aria-label="Held piece"></canvas><p class="hint">One hold per turn</p></div>
-        <div class="panel help-panel"><p class="eyebrow">Keyboard</p><dl><dt>← / →</dt><dd>Move</dd><dt>↑ / Z</dt><dd>Rotate</dd><dt>↓ / Space</dt><dd>Drop</dd><dt>C / P / R</dt><dd>Hold / Pause / Restart</dd></dl></div>
-      </aside>
       <div class="board-wrap">
         <canvas id="board" width="300" height="600" aria-label="Tetris board. Tap to rotate; swipe left or right to move; swipe down to drop." role="application" tabindex="0"></canvas>
         <div id="overlay" class="overlay is-hidden" aria-live="polite"><div class="overlay-card"><p id="overlayKicker" class="eyebrow">Paused</p><h1 id="overlayTitle">PAUSED</h1><p id="overlayCopy">Press P or tap resume when you're ready.</p><button id="overlayButton" class="button">Resume</button></div></div>
